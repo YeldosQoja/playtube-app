@@ -6,10 +6,11 @@ RUN npm ci --cache .npm
 
 COPY . .
 RUN npm run build
+RUN npm run makemigrations
 
 FROM node:lts-krypton AS deploy
 WORKDIR /app
 
 COPY --from=builder /app/ /app/
 
-CMD [ "npm", "run", "start" ]
+CMD ["sh", "-c", "npm run migrate && npm run start"]

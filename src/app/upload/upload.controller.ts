@@ -28,12 +28,12 @@ export function createUploadController(
       });
     }) satisfies RequestHandler,
     completeMultipartUpload: (async (req, res) => {
-      const { uploadSessionId, key, parts } =
+      const { uploadSession, key, parts } =
         req.body as CompleteMultipartUploadBody;
 
       await uploadService.completeMultipartUploadSession({
         userId: req.user.id,
-        sessionId: uploadSessionId,
+        sessionId: uploadSession,
         key,
         parts,
       });
@@ -41,14 +41,14 @@ export function createUploadController(
       loggerService.info("Multipart upload complete.");
 
       res.status(HttpStatusCode.OK).send({
-        msg: `Multipart upload session ${uploadSessionId} has completed!`,
+        msg: `Multipart upload session ${uploadSession} has completed!`,
       });
     }) satisfies RequestHandler,
 
     abortMultipartUpload: (async (req, res) => {
-      const { uploadSessionId, key } = req.body;
+      const { uploadSession, key } = req.body;
       await uploadService.abortMultipartUploadSession({
-        sessionId: uploadSessionId,
+        sessionId: uploadSession,
         key,
         userId: req.user.id,
       });
@@ -56,7 +56,7 @@ export function createUploadController(
       loggerService.info("Multipart upload aborted.");
 
       res.status(HttpStatusCode.OK).send({
-        msg: `Multipart upload session ${uploadSessionId} has been cancelled successfully!`,
+        msg: `Multipart upload session ${uploadSession} has been cancelled successfully!`,
       });
     }) satisfies RequestHandler,
   };

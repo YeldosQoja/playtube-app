@@ -9,7 +9,7 @@ const completedPartSchema = z.object({
 
 export const completeMultipartUploadSchema = z.object({
   body: z.object({
-    uploadSessionId: z.string().min(1),
+    uploadSession: z.string().min(1),
     key: z.string().min(1),
     parts: z.array(completedPartSchema).min(1),
   }),

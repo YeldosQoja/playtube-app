@@ -8,7 +8,7 @@ export const createAccountSchema = z.object({
     lastName: z.string().min(1),
     username: z.string().min(1),
     email: z.string().email().optional(),
-    birthday: z.date(),
+    birthday: z.iso.date().transform((v) => new Date(v)),
   }),
   params: empty,
   query: empty,
